@@ -1,0 +1,374 @@
+<!-- /guides/suno-bgm-prompt-guide.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Suno BGM Prompt Guide | Vibe-Loop</title>
+  <meta name="description" content="A practical guide to writing loop-friendly Suno prompts for creator BGM: structure, genre selection, examples, and Vibe-Loop workflow." />
+
+  <!-- ✅ Favicon (public 폴더 기준: guides/ 아래라 ../public/) -->
+  <link rel="icon" type="image/png" sizes="32x32" href="../public/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="../public/favicon-192.png" />
+  <link rel="shortcut icon" href="../public/favicon.ico" />
+  <link rel="apple-touch-icon" href="../public/favicon-192.png" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; }
+    .glass {
+      background: rgba(15, 15, 25, 0.6);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(139, 92, 246, 0.2);
+    }
+    code { background: rgba(148, 163, 184, 0.12); padding: 0.1rem 0.35rem; border-radius: 0.4rem; }
+    pre { background: rgba(2, 6, 23, 0.65); border: 1px solid rgba(148, 163, 184, 0.18); border-radius: 16px; padding: 14px; overflow: auto; }
+    .link { color: #a78bfa; }
+    .link:hover { text-decoration: underline; }
+  </style>
+</head>
+
+<body class="min-h-screen bg-slate-950 text-slate-100">
+  <div class="max-w-3xl mx-auto px-4 py-8">
+    <!-- Top bar -->
+    <div class="flex items-start justify-between gap-4 mb-6">
+      <div>
+        <a href="../index.html" class="text-2xl font-bold text-slate-100 hover:text-violet-300 transition-colors">Vibe-Loop</a>
+        <p class="text-sm text-slate-500 mt-1">Creator BGM Library</p>
+      </div>
+      <a href="../index.html" class="px-3 py-2 rounded-xl bg-slate-800/60 hover:bg-slate-700/60 text-sm text-slate-200 transition-colors">
+        ← Back to Library
+      </a>
+    </div>
+
+    <!-- Hero -->
+    <section class="glass rounded-2xl p-6 md:p-8">
+      <p class="text-xs uppercase tracking-wider text-slate-400 mb-2">Guides</p>
+      <h1 class="text-2xl md:text-3xl font-bold text-slate-100">Suno BGM Prompt Guide for Creators</h1>
+      <p class="text-slate-300 leading-relaxed mt-3">
+        This guide shows a simple, repeatable way to write <span class="text-slate-200 font-medium">loop-friendly</span> BGM prompts for Suno.
+        You’ll learn how to pick the right vibe for your content, how prompt structure affects results, and how to use Vibe-Loop samples as fast references.
+      </p>
+
+      <div class="mt-5 grid gap-3 sm:grid-cols-2">
+        <div class="rounded-xl bg-slate-900/30 border border-violet-500/20 p-4">
+          <p class="text-sm font-semibold text-slate-100 mb-1">Goal</p>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Create background music that supports your video without competing with speech, edits, or emotion.
+          </p>
+        </div>
+        <div class="rounded-xl bg-slate-900/30 border border-violet-500/20 p-4">
+          <p class="text-sm font-semibold text-slate-100 mb-1">Best for</p>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            YouTube videos, Shorts/Reels hooks, vlog B-roll, tutorials, product demos, and cinematic edits.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Table of contents -->
+    <section class="glass rounded-2xl p-6 md:p-8 mt-6">
+      <h2 class="text-lg font-semibold text-slate-100 mb-3">What you’ll learn</h2>
+      <ul class="space-y-2 text-slate-300 text-sm leading-relaxed">
+        <li>• Why BGM changes perceived quality, pacing, and retention</li>
+        <li>• A quick genre/mood selector (content → vibe)</li>
+        <li>• A reliable Suno prompt “anatomy” you can reuse</li>
+        <li>• Loop-friendly tips (no hooks, consistent energy, clean mixes)</li>
+        <li>• Example prompts + a Vibe-Loop workflow</li>
+      </ul>
+    </section>
+
+    <!-- Section: Impact -->
+    <section class="glass rounded-2xl p-6 md:p-8 mt-6">
+      <h2 class="text-xl font-bold text-slate-100 mb-3">1) Why BGM matters (more than you think)</h2>
+      <p class="text-slate-300 leading-relaxed">
+        In creator videos, background music isn’t “decoration.” It’s an invisible editor. Good BGM can make cuts feel smoother,
+        reduce awkward silence, and keep viewers emotionally aligned with your narrative. Poor BGM does the opposite:
+        it fights your voice, distracts from captions, or creates unwanted tension.
+      </p>
+
+      <div class="mt-4 grid gap-3 sm:grid-cols-2">
+        <div class="rounded-xl bg-slate-900/30 border border-slate-700/60 p-4">
+          <p class="text-sm font-semibold text-slate-100 mb-1">When BGM helps</p>
+          <ul class="text-sm text-slate-300 space-y-1 leading-relaxed">
+            <li>• Talking-head videos (fills silence)</li>
+            <li>• Tutorials (keeps rhythm steady)</li>
+            <li>• Vlog montages (adds cohesion)</li>
+            <li>• Product demos (adds polish)</li>
+          </ul>
+        </div>
+        <div class="rounded-xl bg-slate-900/30 border border-slate-700/60 p-4">
+          <p class="text-sm font-semibold text-slate-100 mb-1">When BGM hurts</p>
+          <ul class="text-sm text-slate-300 space-y-1 leading-relaxed">
+            <li>• Loud hooks over speech</li>
+            <li>• Heavy drops during key moments</li>
+            <li>• Busy drums under fast captions</li>
+            <li>• Harsh mix (fatiguing)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section: Choose vibe -->
+    <section class="glass rounded-2xl p-6 md:p-8 mt-6">
+      <h2 class="text-xl font-bold text-slate-100 mb-3">2) Pick the right genre & mood (content → vibe)</h2>
+      <p class="text-slate-300 leading-relaxed">
+        Start with your content type, then choose a mood that supports it. If your video already has strong emotion (sad story, big reveal),
+        use simpler BGM. If your video is informational (tutorial, review), use steady “focus” music.
+      </p>
+
+      <div class="mt-4 overflow-x-auto">
+        <table class="w-full text-sm border-separate border-spacing-0">
+          <thead>
+            <tr class="text-left">
+              <th class="py-2 px-3 text-slate-200 border-b border-slate-700/60">Content</th>
+              <th class="py-2 px-3 text-slate-200 border-b border-slate-700/60">Recommended vibe</th>
+              <th class="py-2 px-3 text-slate-200 border-b border-slate-700/60">Avoid</th>
+            </tr>
+          </thead>
+          <tbody class="text-slate-300">
+            <tr>
+              <td class="py-2 px-3 border-b border-slate-800/60">Study / productivity / coding</td>
+              <td class="py-2 px-3 border-b border-slate-800/60">Lofi, Ambient, Chillout (steady)</td>
+              <td class="py-2 px-3 border-b border-slate-800/60">Hooks, big drops</td>
+            </tr>
+            <tr>
+              <td class="py-2 px-3 border-b border-slate-800/60">Vlog B-roll / travel montage</td>
+              <td class="py-2 px-3 border-b border-slate-800/60">Warm Lofi, Indie, Chill House</td>
+              <td class="py-2 px-3 border-b border-slate-800/60">Overly dramatic tension</td>
+            </tr>
+            <tr>
+              <td class="py-2 px-3 border-b border-slate-800/60">Shorts hook / fast edits</td>
+              <td class="py-2 px-3 border-b border-slate-800/60">K-pop/Pop, Phonk, Trap, EDM (instant)</td>
+              <td class="py-2 px-3 border-b border-slate-800/60">Slow intros</td>
+            </tr>
+            <tr>
+              <td class="py-2 px-3 border-b border-slate-800/60">Cinematic storytelling</td>
+              <td class="py-2 px-3 border-b border-slate-800/60">Cinematic, Orchestral, Film Score</td>
+              <td class="py-2 px-3 border-b border-slate-800/60">Comedy bounce unless intended</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="text-slate-400 text-sm mt-4">
+        Tip: If you’re unsure, choose “steady and simple.” BGM should support your video’s foreground.
+      </p>
+    </section>
+
+    <!-- Section: Prompt Anatomy -->
+    <section class="glass rounded-2xl p-6 md:p-8 mt-6">
+      <h2 class="text-xl font-bold text-slate-100 mb-3">3) Suno prompt anatomy (a reusable structure)</h2>
+      <p class="text-slate-300 leading-relaxed">
+        Most “bad prompts” fail because they’re missing structure. Use the template below. You can copy it, then swap the brackets.
+        Keep it short enough to be clear, but specific enough to guide the generation.
+      </p>
+
+      <pre class="mt-4 text-slate-200 text-sm leading-relaxed"><code>[Genre/Sub-genre], instrumental BGM.
+Mood: [3–6 mood words].
+Instrumentation: [lead instrument], [support], [texture].
+Structure: [no hook / minimal intro / short build / drop at 0:10], [steady energy].
+Rhythm: [minimal / groovy], [kick pattern], [hat density].
+Tempo: [BPM].
+Mix: clean, non-fatiguing, voice-friendly.
+Constraints: no vocals, no lyrics, loop-friendly, avoid sudden drops.</code></pre>
+
+      <div class="mt-4 grid gap-3 sm:grid-cols-2">
+        <div class="rounded-xl bg-slate-900/30 border border-slate-700/60 p-4">
+          <p class="text-sm font-semibold text-slate-100 mb-2">What matters most</p>
+          <ul class="text-sm text-slate-300 space-y-1 leading-relaxed">
+            <li>• <span class="text-slate-200 font-medium">Constraints</span> (no vocals/lyrics)</li>
+            <li>• <span class="text-slate-200 font-medium">Energy shape</span> (steady vs drop)</li>
+            <li>• <span class="text-slate-200 font-medium">Mix notes</span> (voice-friendly)</li>
+            <li>• <span class="text-slate-200 font-medium">Loop-friendly</span> (avoid big endings)</li>
+          </ul>
+        </div>
+        <div class="rounded-xl bg-slate-900/30 border border-slate-700/60 p-4">
+          <p class="text-sm font-semibold text-slate-100 mb-2">Common prompt mistakes</p>
+          <ul class="text-sm text-slate-300 space-y-1 leading-relaxed">
+            <li>• Too many genres at once</li>
+            <li>• “Epic” for calm videos</li>
+            <li>• No BPM / no structure</li>
+            <li>• No constraints → unwanted vocals</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section: Loop Tips -->
+    <section class="glass rounded-2xl p-6 md:p-8 mt-6">
+      <h2 class="text-xl font-bold text-slate-100 mb-3">4) Make it loop-friendly (creator BGM secret)</h2>
+      <p class="text-slate-300 leading-relaxed">
+        Creator BGM should behave like a “bed” under your content. That means consistent intensity and no dramatic endings.
+        If you want Suno to generate music that loops naturally, ask for these qualities explicitly.
+      </p>
+
+      <ul class="mt-4 space-y-2 text-sm text-slate-300 leading-relaxed">
+        <li>• Use phrases like <code>no hook</code>, <code>flat energy</code>, <code>steady groove</code>.</li>
+        <li>• Add <code>avoid sudden drops</code>, <code>avoid big endings</code>, <code>no dramatic build</code>.</li>
+        <li>• For speech content: <code>voice-friendly mix</code>, <code>soft transient</code>, <code>non-fatiguing</code>.</li>
+        <li>• For shorts: request <code>instant opening motif</code> + keep the rest simple.</li>
+      </ul>
+
+      <div class="mt-4 rounded-xl bg-slate-900/30 border border-violet-500/20 p-4">
+        <p class="text-sm font-semibold text-slate-100 mb-1">Quick rule</p>
+        <p class="text-sm text-slate-300 leading-relaxed">
+          If the music is memorable on its own, it might be too distracting as BGM. Make it supportive, not dominant.
+        </p>
+      </div>
+    </section>
+
+    <!-- Section: Vibe-Loop Workflow -->
+    <section class="glass rounded-2xl p-6 md:p-8 mt-6">
+      <h2 class="text-xl font-bold text-slate-100 mb-3">5) Fast workflow with Vibe-Loop</h2>
+      <p class="text-slate-300 leading-relaxed">
+        Vibe-Loop is designed to reduce trial-and-error. Use the library to find a reference vibe quickly, then copy the prompt and generate
+        in your Suno account.
+      </p>
+
+      <ol class="mt-4 space-y-2 text-sm text-slate-300 leading-relaxed list-decimal pl-5">
+        <li>Filter by <span class="text-slate-200 font-medium">genre</span> and <span class="text-slate-200 font-medium">mood</span>.</li>
+        <li>Play sample audio to confirm the vibe matches your content.</li>
+        <li>Copy the prompt, then open Suno and generate variations.</li>
+        <li>Pick the cleanest version (least distracting) and export.</li>
+        <li>In your editor, lower BGM volume and avoid masking dialogue.</li>
+      </ol>
+
+      <!-- Screenshot placeholder (no broken image) -->
+      <div class="mt-5 rounded-xl border border-dashed border-slate-600/70 bg-slate-900/20 p-4">
+        <p class="text-sm text-slate-300 font-medium">Optional screenshot</p>
+        <p class="text-sm text-slate-400 leading-relaxed mt-1">
+          You can add a screenshot here later (e.g., Vibe-Loop filters + a track card + the “Copy Suno Prompt” button).
+          This is not required for AdSense, but it can improve trust and clarity.
+        </p>
+      </div>
+    </section>
+
+    <!-- Section: Examples -->
+    <section class="glass rounded-2xl p-6 md:p-8 mt-6">
+      <h2 class="text-xl font-bold text-slate-100 mb-3">6) Example prompts (copy, then adjust)</h2>
+      <p class="text-slate-300 leading-relaxed">
+        Use these as starting points. Replace the bracketed parts with your content’s vibe. Keep the constraints if you want BGM results.
+      </p>
+
+      <div class="mt-4 space-y-4">
+        <div class="rounded-xl bg-slate-900/30 border border-slate-700/60 p-4">
+          <p class="text-sm font-semibold text-slate-100 mb-2">A) Study / focus lofi</p>
+          <pre class="text-sm text-slate-200 leading-relaxed"><code>Lofi hip hop, instrumental BGM. Mood: calm, soft, focused, late-night.
+Instrumentation: piano melody, warm pads, subtle vinyl texture.
+Rhythm: minimal drums, soft kick every 2 bars, sparse hats.
+Tempo: 85–92 bpm. Structure: no hook, steady energy, loop-friendly.
+Mix: voice-friendly, non-fatiguing. Constraints: no vocals, no lyrics, avoid sudden drops.</code></pre>
+        </div>
+
+        <div class="rounded-xl bg-slate-900/30 border border-slate-700/60 p-4">
+          <p class="text-sm font-semibold text-slate-100 mb-2">B) Travel vlog B-roll (warm & nostalgic)</p>
+          <pre class="text-sm text-slate-200 leading-relaxed"><code>Warm lofi / indie chill, instrumental BGM. Mood: nostalgic, sunny, relaxed, warm.
+Instrumentation: clean guitar motif, soft keys, gentle pad texture.
+Rhythm: groovy but light, simple kick/snare, no heavy fills.
+Tempo: 80–100 bpm. Structure: short emotional motif at start, then steady groove.
+Mix: smooth highs, no harsh transients. Constraints: no vocals, no lyrics, loop-friendly.</code></pre>
+        </div>
+
+        <div class="rounded-xl bg-slate-900/30 border border-slate-700/60 p-4">
+          <p class="text-sm font-semibold text-slate-100 mb-2">C) Shorts hook (instant attention)</p>
+          <pre class="text-sm text-slate-200 leading-relaxed"><code>Upbeat pop / k-pop instrumental. Mood: fresh, bright, energetic, clean.
+Structure: catchy opening hook in first 2 seconds, then simple steady groove.
+Rhythm: punchy but not cluttered. Tempo: 120–130 bpm.
+Mix: clean, modern, strong intro impact. Constraints: no vocals, no lyrics, avoid long intro.</code></pre>
+        </div>
+
+        <div class="rounded-xl bg-slate-900/30 border border-slate-700/60 p-4">
+          <p class="text-sm font-semibold text-slate-100 mb-2">D) Cinematic emotional scene</p>
+          <pre class="text-sm text-slate-200 leading-relaxed"><code>Cinematic piano score, instrumental. Mood: emotional, intimate, restrained, melancholic.
+Instrumentation: solo piano lead, soft strings pad in background.
+Rhythm: minimal or none. Tempo: 60–75 bpm.
+Structure: gentle opening motif, slow evolution, no big climax, no dramatic ending.
+Mix: warm, spacious, voice-friendly. Constraints: no vocals, no lyrics, loop-friendly.</code></pre>
+        </div>
+
+        <div class="rounded-xl bg-slate-900/30 border border-slate-700/60 p-4">
+          <p class="text-sm font-semibold text-slate-100 mb-2">E) Night drive (dark but controlled)</p>
+          <pre class="text-sm text-slate-200 leading-relaxed"><code>Dark phonk / deep house hybrid, instrumental. Mood: night, cool, confident, minimal.
+Rhythm: steady low-end groove, sparse hats, controlled energy (no huge drop).
+Tempo: 118–135 bpm. Structure: minimal intro, continuous motion, loop-friendly.
+Mix: deep bass but not distorted, avoid harsh highs. Constraints: no vocals, no lyrics.</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section: FAQ + compliance -->
+    <section class="glass rounded-2xl p-6 md:p-8 mt-6">
+      <h2 class="text-xl font-bold text-slate-100 mb-3">7) FAQ (creator-safe defaults)</h2>
+
+      <div class="space-y-4 text-slate-300 leading-relaxed">
+        <div>
+          <p class="font-semibold text-slate-100">Should I use vocals?</p>
+          <p class="text-sm text-slate-300">
+            For creator BGM, vocals often compete with speech and captions. Default to <code>no vocals</code> and <code>no lyrics</code>,
+            unless the music is the main content.
+          </p>
+        </div>
+        <div>
+          <p class="font-semibold text-slate-100">How long should my BGM be?</p>
+          <p class="text-sm text-slate-300">
+            If your editor loops audio, even a short “bed” works. The key is a consistent groove and no dramatic ending.
+          </p>
+        </div>
+        <div>
+          <p class="font-semibold text-slate-100">How do I prevent sudden drops?</p>
+          <p class="text-sm text-slate-300">
+            Ask explicitly: <code>avoid sudden drops</code>, <code>steady energy</code>, <code>no dramatic build</code>, and
+            <code>loop-friendly</code>. Keep instrumentation simple.
+          </p>
+        </div>
+
+        <div class="rounded-xl border border-violet-500/20 bg-slate-900/30 p-4">
+          <p class="text-sm font-semibold text-slate-100 mb-1">Licensing & responsibility note</p>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Sample audio on Vibe-Loop is generated using licensed AI tools and provided for reference.
+            Not for redistribution. If you copy prompts, you generate music directly on third-party platforms under your own account and license.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="glass rounded-2xl p-6 md:p-8 mt-6">
+      <h2 class="text-xl font-bold text-slate-100 mb-2">Next step</h2>
+      <p class="text-slate-300 leading-relaxed">
+        Go back to the library, pick a vibe, and generate 3–5 variations in Suno. Keep the version that feels the least distracting under your content.
+      </p>
+
+      <div class="mt-4 flex flex-wrap gap-2">
+        <a href="../index.html" class="px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-sm font-medium transition-colors">
+          Browse Vibe-Loop Library
+        </a>
+        <a href="https://suno.com/create" target="_blank" rel="noopener noreferrer"
+           class="px-4 py-2 rounded-xl bg-slate-800/60 hover:bg-slate-700/60 text-slate-100 text-sm transition-colors">
+          Open Suno
+        </a>
+      </div>
+    </section>
+
+    <!-- Footer nav -->
+    <nav class="mt-8 text-center text-sm text-slate-500">
+      <a href="../index.html" class="hover:text-slate-300 transition-colors">Home</a>
+      <span class="mx-2">•</span>
+      <a href="../about.html" class="hover:text-slate-300 transition-colors">About</a>
+      <span class="mx-2">•</span>
+      <a href="../privacy.html" class="hover:text-slate-300 transition-colors">Privacy Policy</a>
+      <span class="mx-2">•</span>
+      <a href="../contact.html" class="hover:text-slate-300 transition-colors">Contact</a>
+    </nav>
+
+    <p class="text-center text-xs text-slate-600 mt-4">
+      © <span id="y"></span> Vibe-Loop. Guide: Suno BGM Prompt Structure.
+    </p>
+  </div>
+
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About | Vibe-Loop</title>
+  <!-- ✅ Favicon (public 폴더 기준) -->
+<link rel="icon" type="image/png" sizes="32x32" href="./public/favicon-32x32.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="./public/favicon-192.png" />
+<link rel="shortcut icon" href="./public/favicon.ico" />
+<link rel="apple-touch-icon" href="./public/favicon-192.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; }
+    .glass { background: rgba(15, 15, 25, 0.6); backdrop-filter: blur(12px); border: 1px solid rgba(139, 92, 246, 0.2); }
+    /* Tailwind default doesn't include "accent" by default; ensure links look good */
+    .link-accent { color: #a78bfa; }
+    .link-accent:hover { text-decoration: underline; }
+    code { background: rgba(148, 163, 184, 0.12); padding: 0.1rem 0.35rem; border-radius: 0.4rem; }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-950 text-slate-100">
+  <div class="max-w-3xl mx-auto px-4 py-8">
+    <div class="mb-6">
+      <a href="index.html" class="text-2xl font-bold text-slate-100 hover:text-violet-300 transition-colors">Vibe-Loop</a>
+      <p class="text-sm text-slate-500 mt-1">Creator BGM Library</p>
+    </div>
+
+    <div class="glass rounded-2xl p-6 md:p-8">
+      <h1 class="text-2xl font-bold text-slate-100 mb-6">About Vibe-Loop</h1>
+
+      <div class="space-y-5 text-slate-300 leading-relaxed">
+        <p>
+          Vibe-Loop is a BGM prompt and sample library designed for content creators. We provide curated prompt templates for
+          <span class="text-slate-200 font-medium">Suno</span> and short sample audio references organized by genre and mood.
+        </p>
+
+        <p>
+          You can browse tracks, copy a prompt, and then generate your own music directly on third-party platforms (e.g., Suno)
+          under <span class="text-slate-200 font-medium">your own account and license</span>.
+        </p>
+
+        <div class="rounded-xl border border-violet-500/20 bg-slate-900/30 p-5">
+          <h2 class="text-lg font-semibold text-slate-100 mb-2">Copyright & Usage</h2>
+
+          <ul class="list-disc pl-5 space-y-2 text-slate-300">
+            <li>
+              <span class="text-slate-200 font-medium">Sample audio tracks</span> on Vibe-Loop are created by the site owner using
+              licensed AI music generation tools (including <span class="text-slate-200 font-medium">Suno AI Pro</span>).
+            </li>
+            <li>
+              These samples are provided for <span class="text-slate-200 font-medium">demonstration and reference</span> purposes only.
+              Please do not redistribute, re-upload, or claim ownership of the samples.
+            </li>
+            <li>
+              Vibe-Loop <span class="text-slate-200 font-medium">does not generate music on behalf of users</span>.
+              Music generation happens on external platforms.
+            </li>
+            <li>
+              If you copy prompts from Vibe-Loop, you are responsible for creating music
+              <span class="text-slate-200 font-medium">under your own accounts, licenses, and applicable terms</span>.
+            </li>
+          </ul>
+
+          <p class="text-slate-400 text-sm mt-4">
+            If you believe any content on this site should be removed, please contact us and we will review it promptly.
+          </p>
+        </div>
+
+        <p>
+          Vibe-Loop is built to help creators move faster: discover a vibe, get a usable prompt structure, and compare reference samples
+          before generating final music in your preferred toolchain.
+        </p>
+
+        <p class="text-slate-400 text-sm mt-2">
+          For questions or feedback, please visit our
+          <a href="contact.html" class="link-accent">Contact</a> page.
+        </p>
+      </div>
+    </div>
+
+    <div class="mt-6 text-center text-sm text-slate-500">
+      <a href="index.html" class="hover:text-slate-300">Home</a>
+      <span class="mx-2">•</span>
+      <a href="privacy.html" class="hover:text-slate-300">Privacy Policy</a>
+      <span class="mx-2">•</span>
+      <a href="contact.html" class="hover:text-slate-300">Contact</a>
+    </div>
+  </div>
+</body>
+</html>

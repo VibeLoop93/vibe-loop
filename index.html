@@ -1,0 +1,219 @@
+<!-- index.html (전체 교체) -->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Vibe-Loop | Creator BGM Library</title>
+
+  <!-- ✅ Favicon (public 폴더 기준) -->
+  <link rel="icon" type="image/png" sizes="32x32" href="./public/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./public/favicon-192.png" />
+  <link rel="shortcut icon" href="./public/favicon.ico" />
+  <link rel="apple-touch-icon" href="./public/favicon-192.png" />
+
+  <!-- ✅ 탭 제목이 이상하게 바뀌는 것 방지 -->
+  <script>
+    (function () {
+      var t = "Vibe-Loop | Creator BGM Library";
+      try { document.title = t; } catch(e) {}
+      window.addEventListener("load", function () {
+        try { document.title = t; } catch(e) {}
+      });
+    })();
+  </script>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { accent: '#8B5CF6' },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; }
+    .glass { background: rgba(15, 15, 25, 0.6); backdrop-filter: blur(12px); border: 1px solid rgba(139, 92, 246, 0.2); }
+    .focus-ring:focus-visible { outline: 2px solid #8B5CF6; outline-offset: 2px; }
+    .bg-gradient-transition { transition: background 0.6s ease; }
+    .filter-collapsible.filter-collapsed { max-height: 0 !important; }
+  </style>
+</head>
+
+<body class="min-h-screen bg-slate-950 text-slate-100 bg-gradient-transition" id="app-body">
+  <div class="max-w-5xl mx-auto px-4 pb-28 pt-6">
+
+    <!-- Header -->
+    <div class="flex items-start justify-between gap-4 mb-6">
+      <div>
+        <h1 class="text-2xl font-bold text-slate-100" data-i18n="title">Vibe-Loop</h1>
+        <p class="text-sm text-slate-500 mt-0.5" data-i18n="subtitle">Creator BGM Library</p>
+      </div>
+      <div class="flex gap-1 shrink-0" role="group" aria-label="Language">
+        <button type="button" data-lang="en" class="lang-btn px-3 py-1.5 rounded-lg text-sm font-medium glass border border-accent/40 text-accent focus-ring" aria-label="English">EN</button>
+        <button type="button" data-lang="kr" class="lang-btn px-3 py-1.5 rounded-lg text-sm bg-slate-800/60 text-slate-400 hover:text-slate-200 focus-ring" aria-label="한국어">KR</button>
+        <button type="button" data-lang="jp" class="lang-btn px-3 py-1.5 rounded-lg text-sm bg-slate-800/60 text-slate-400 hover:text-slate-200 focus-ring" aria-label="日本語">JP</button>
+      </div>
+    </div>
+
+    <!-- How it works -->
+    <section class="glass rounded-2xl p-4 mb-6" aria-labelledby="how-title">
+      <h2 id="how-title" class="text-sm font-semibold text-slate-300 mb-3" data-i18n="howTitle">How it works</h2>
+      <ul class="space-y-2 text-sm text-slate-400">
+        <li class="flex items-center gap-2"><i data-lucide="music" class="w-4 h-4 text-accent shrink-0"></i><span data-i18n="step1">1) Pick a track (vibe/genre)</span></li>
+        <li class="flex items-center gap-2">
+          <i data-lucide="copy" class="w-4 h-4 text-accent shrink-0"></i>
+          <span>
+            <span data-i18n="step2_prefix">2) Copy the </span>
+            <a
+              href="https://suno.com/create"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-accent hover:underline font-medium"
+            >Suno</a>
+            <span data-i18n="step2_suffix"> prompt</span>
+          </span>
+        </li>
+                <li class="flex items-center gap-2"><i data-lucide="zap" class="w-4 h-4 text-accent shrink-0"></i><span data-i18n="step3">3) Paste into Suno and generate your music</span></li>
+      </ul>
+
+      <!-- Custom Pick help -->
+      <div class="mt-3 pt-3 border-t border-slate-700/60">
+        <p class="text-xs font-semibold text-slate-300 mb-2" data-i18n="customPickTitle">Custom Pick</p>
+        <ul class="space-y-1.5 text-xs text-slate-500">
+          <li class="flex items-center gap-2"><i data-lucide="sliders-horizontal" class="w-4 h-4 text-accent shrink-0"></i><span data-i18n="customPick1">1) Select a genre and moods</span></li>
+          <li class="flex items-center gap-2"><i data-lucide="sparkles" class="w-4 h-4 text-accent shrink-0"></i><span data-i18n="customPick2">2) Copy your custom Suno prompt</span></li>
+          <li class="flex items-center gap-2"><i data-lucide="external-link" class="w-4 h-4 text-accent shrink-0"></i><span data-i18n="customPick3">3) Open Suno and create your BGM</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Search + Filters -->
+    <header class="glass rounded-2xl p-4 mb-6">
+      <div class="flex flex-wrap gap-3 items-center">
+        <div class="relative flex-1 min-w-[200px]">
+          <i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400"></i>
+          <input
+            type="search"
+            id="search-input"
+            data-i18n-placeholder="searchPlaceholder"
+            placeholder="Search tracks..."
+            class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-900/80 border border-slate-700 text-slate-100 placeholder-slate-500 focus:border-accent focus-ring"
+            aria-label="Search tracks"
+          />
+        </div>
+      </div>
+
+      <!-- Genre -->
+      <div class="genre-filter-section mt-3">
+        <div class="flex justify-between items-center mb-1">
+          <span class="text-slate-500 text-sm" data-i18n="genreLabel">Genre</span>
+          <button type="button" id="genre-toggle-btn" class="text-sm text-accent hover:opacity-90 focus-ring px-2 py-1 rounded" aria-label="Toggle genre filters">Hide filters ▲</button>
+        </div>
+
+        <div id="genre-filters-wrap" class="filter-collapsible transition-all duration-300 ease-in-out overflow-hidden max-h-[2000px]">
+          <div class="flex flex-wrap gap-2" id="genre-filters" role="group" aria-label="Genre filter">
+            <!-- ✅ 여기엔 2개만 남김: My Picks + All (나머지는 JS가 manifest 기반으로 자동 생성) -->
+            <button type="button" id="btn-custom-picks" class="px-3 py-1.5 rounded-xl bg-slate-800/60 text-slate-400 hover:text-slate-200 focus-ring text-sm" aria-label="My Picks">⭐ My Picks</button>
+
+            <button type="button" data-genre="all" class="genre-btn px-3 py-1.5 rounded-xl glass border border-accent/40 text-accent font-medium focus-ring text-sm" data-i18n="genreAll" aria-label="All">All</button>
+          </div>
+        </div>
+
+        <div id="genre-summary" class="hidden text-sm text-slate-400 mt-1" aria-live="polite">Selected: All</div>
+      </div>
+
+      <!-- Mood -->
+      <div class="mood-filter-section mt-4">
+        <div class="flex justify-between items-center mb-1">
+          <span class="text-slate-500 text-sm" data-i18n="moodLabel">Mood:</span>
+          <button type="button" id="mood-toggle-btn" class="text-sm text-accent hover:opacity-90 focus-ring px-2 py-1 rounded" aria-label="Toggle mood filters">Hide filters ▲</button>
+        </div>
+
+        <div id="mood-tags-wrap" class="filter-collapsible transition-all duration-300 ease-in-out overflow-hidden max-h-[500px]">
+          <div class="flex flex-wrap gap-2 items-center" id="mood-tags" role="group" aria-label="Mood tags">
+            <span class="text-slate-500 text-sm mr-1" data-i18n="moodLabel">Mood:</span>
+          </div>
+        </div>
+
+        <div id="mood-summary" class="hidden text-sm text-slate-400 mt-1" aria-live="polite">Selected: —</div>
+      </div>
+    </header>
+
+    <!-- Track list -->
+    <main>
+      <!-- ✅ Custom Pick 영역(트랙 0개여도 유지) -->
+      <div id="custom-pick" class="mb-6"></div>
+
+      <ul id="track-list" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" role="list"></ul>
+      <p id="no-results" class="text-slate-500 text-center py-8 hidden" data-i18n="noResults">No results found.</p>
+    </main>
+
+    <!-- Footer Navigation -->
+    <nav class="mt-12 mb-6 text-center text-sm text-slate-500">
+      <a href="about.html" class="hover:text-slate-300 transition-colors">About</a>
+      <span class="mx-2">•</span>
+      <a href="privacy.html" class="hover:text-slate-300 transition-colors">Privacy Policy</a>
+      <span class="mx-2">•</span>
+      <a href="contact.html" class="hover:text-slate-300 transition-colors">Contact</a>
+      <span class="mx-2">•</span>
+      <a href="./guides/suno-bgm-prompt-guide.html" class="hover:text-slate-300 transition-colors">
+        Suno BGM Prompt Guide
+      </a>
+    </nav>
+  </div>
+
+  <!-- Floating Audio Player -->
+  <footer class="fixed bottom-0 left-0 right-0 glass border-t border-slate-700/50 p-4 z-50">
+    <div class="max-w-5xl mx-auto flex flex-col gap-3">
+      <p id="now-playing" class="text-sm text-slate-400 truncate">No track selected</p>
+      <div class="flex items-center gap-4 flex-wrap">
+        <button type="button" id="btn-play" class="p-2 rounded-full bg-accent text-white hover:bg-accent/90 focus-ring shrink-0" data-i18n-aria-label="ariaPlay" aria-label="Play">
+          <i data-lucide="play" class="w-5 h-5" id="icon-play"></i>
+          <i data-lucide="pause" class="w-5 h-5 hidden" id="icon-pause"></i>
+        </button>
+
+        <div class="flex-1 flex items-center gap-2 min-w-0">
+          <span id="time-current" class="text-xs text-slate-500 shrink-0 tabular-nums">0:00</span>
+          <input type="range" id="progress-bar" min="0" max="100" value="0" step="any"
+                 class="flex-1 h-2 rounded-full accent-accent focus-ring min-w-0"
+                 data-i18n-aria-label="ariaProgress" aria-label="Playback progress" />
+          <span id="time-total" class="text-xs text-slate-500 shrink-0 tabular-nums">0:00</span>
+        </div>
+
+        <label class="flex items-center gap-2 cursor-pointer shrink-0" data-i18n-aria-label="ariaRepeat" aria-label="Repeat">
+          <input type="checkbox" id="loop-toggle" class="accent-accent" />
+          <span class="text-sm text-slate-300" data-i18n="repeat">Repeat</span>
+        </label>
+
+        <button type="button" id="btn-mute" class="p-2 rounded-xl bg-slate-800/60 hover:bg-slate-700/60 focus-ring shrink-0" data-i18n-aria-label="ariaMute" aria-label="Mute">
+          <i data-lucide="volume-2" class="w-5 h-5" id="icon-volume-on"></i>
+          <i data-lucide="volume-x" class="w-5 h-5 hidden" id="icon-volume-off"></i>
+        </button>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <span class="text-xs text-slate-500" data-i18n-aria-label="ariaVolume" aria-label="Volume">VOL</span>
+          <input type="range" id="volume-bar" min="0" max="1" step="0.01" value="0.8"
+                 class="w-28 accent-accent focus-ring" />
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-24 left-1/2 -translate-x-1/2 px-4 py-2 rounded-xl bg-slate-900/90 text-slate-100 text-sm opacity-0 transition-opacity pointer-events-none">
+    Copied
+  </div>
+
+  <script>
+    if (typeof lucide !== 'undefined' && lucide.createIcons) lucide.createIcons();
+  </script>
+  <script src="./src/main.js"></script>
+</body>
+</html>
